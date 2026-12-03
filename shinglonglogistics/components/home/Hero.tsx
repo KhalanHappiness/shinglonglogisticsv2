@@ -61,7 +61,25 @@ export default function Hero({ hero }: HeroProps) {
     <section className="relative w-full overflow-hidden">
       <div className="relative min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-136px)] w-full overflow-hidden bg-primary-darker">
 
-        {/* Image — sliced into strips that shutter open on each slide change */}
+        {slide.imageFit === "showcase" ? (
+          // Cut-out image shown whole: above the text on phones/tablets, beside it on desktop
+          <div
+            key={index}
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(22,50,89,0.95),transparent_65%)]"
+          >
+            <div className="hero-showcase absolute inset-x-6 top-6 h-[26%] lg:inset-x-auto lg:bottom-28 lg:right-10 lg:top-6 lg:h-auto lg:w-[38%] xl:w-[44%]">
+              <Image
+                src={slide.image}
+                alt=""
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 44vw, 100vw"
+                className="object-contain object-center lg:object-right"
+              />
+            </div>
+          </div>
+        ) : (
+        /* Image — sliced into strips that shutter open on each slide change */
         <div key={index} className="absolute inset-0 flex">
           {Array.from({ length: STRIP_COUNT }).map((_, i) => (
             <div
@@ -92,8 +110,23 @@ export default function Hero({ hero }: HeroProps) {
             </div>
           ))}
         </div>
+        )}
 
         <style jsx>{`
+          /* Showcase image slides in from the right */
+          .hero-showcase {
+            animation: hero-showcase-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          @keyframes hero-showcase-in {
+            from {
+              opacity: 0;
+              transform: translateX(40px);
+            }
+            to {
+              opacity: 1;
+              transform: translateX(0);
+            }
+          }
           .hero-strip {
             animation: hero-shutter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
           }
@@ -133,6 +166,7 @@ export default function Hero({ hero }: HeroProps) {
           }
           @media (prefers-reduced-motion: reduce) {
             .hero-strip,
+            .hero-showcase,
             .hero-rise,
             .hero-progress {
               animation: none;
@@ -159,7 +193,7 @@ export default function Hero({ hero }: HeroProps) {
                 {slide.eyebrow}
               </p>
 
-              <h1 className="mt-5 text-4xl leading-[1.05] md:text-6xl lg:text-7xl">
+              <h1 className="mt-5 text-4xl leading-[1.05] md:text-6xl xl:text-7xl">
                 <span className="hero-rise block font-light text-white" style={{ animationDelay: "120ms" }}>
                   {slide.titleLight}
                 </span>

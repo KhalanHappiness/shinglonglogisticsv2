@@ -32,21 +32,63 @@ export default function AboutPromo({ content }: { content: HomeContent["about"] 
           </div>
         </div>
 
-        {/* Image with a dotted backdrop offset behind it */}
-        <div className="relative">
+        {/* Image with a dotted backdrop offset behind it. A portrait photo shrinks the
+            frame to the photo's width, so the backdrop stays tucked behind its corner */}
+        <div
+          className={
+            content.imageSize && !content.imageZoom ? "relative mx-auto w-fit max-w-full lg:mr-0" : "relative"
+          }
+        >
           <div
             aria-hidden="true"
             className="absolute -left-6 -top-6 h-3/4 w-3/4 bg-[radial-gradient(#cbd5e1_1.5px,transparent_1.5px)] bg-size-[14px_14px]"
           />
-          <div className="relative aspect-4/3 overflow-hidden shadow-xl">
-            <Image
-              src={content.image}
-              alt="Cargo moving by sea, air and road"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          {content.imageSize && !content.imageZoom ? (
+            // Portrait photo: shown whole at its own shape. On desktop its height is capped
+            // so the full photo fits on screen below the header without scrolling
+            <div className="relative overflow-hidden shadow-xl">
+              <Image
+                src={content.image}
+                alt={content.imageAlt}
+                width={content.imageSize.width}
+                height={content.imageSize.height}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="h-auto w-auto max-w-full lg:max-h-[min(640px,calc(100vh_-_220px))]"
+              />
+            </div>
+          ) : content.imageSize ? (
+            // Infographic: shown whole, and opens full size so the small text is readable
+            <figure className="relative">
+              <a
+                href={content.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden shadow-xl"
+              >
+                <Image
+                  src={content.image}
+                  alt={content.imageAlt}
+                  width={content.imageSize.width}
+                  height={content.imageSize.height}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </a>
+              <figcaption className="mt-3 text-center text-sm text-slate-500">
+                Tap the image to view it full size
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="relative aspect-4/3 overflow-hidden shadow-xl">
+              <Image
+                src={content.image}
+                alt={content.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
       </div>
     </section>

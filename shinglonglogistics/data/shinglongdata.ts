@@ -12,6 +12,9 @@ export interface HeroSlide {
   image: string;
   // Which part of the photo to keep in view when it's cropped (CSS object-position)
   imagePosition?: string;
+  // "cover" (default): full-screen photo. "showcase": a cut-out image (e.g. a
+  // transparent PNG mockup) shown whole beside the text on a dark background
+  imageFit?: "cover" | "showcase";
   eyebrow: string;
   // Heading is shown as a light first line and a bold second line;
   // `highlight` (part of the bold line) is shown in brand red
@@ -137,11 +140,11 @@ export const planningInfrastructure: PlanningInfrastructureContent = {
         titleBold: "freight forwarding partner",
         highlight: "partner",
         description:
-          "Sea freight, air freight and end-to-end customs clearance between Guangzhou, Yiwu and Nairobi — trusted by businesses across Kenya.",
+          "Ship your goods from CHINA to KENYA seamlessly in record 30 - 45 DAYS at a competitive rate of KES 65,000 Per CBM for normal goods. Enjoy our weekly FCL & LCL/Consolidation Shipment from Guangzhou & Yiwu China to Nairobi Kenya.",
         tile: { label: "Sea", title: "Freight", meta: "From KSh 65,000/CBM", icon: "ship" },
       },
       {
-        image: "/images/AirTransportation.jpg",
+        image: "/images/AirCargo.jpg",
         eyebrow: "Air Freight to JKIA, Nairobi",
         titleLight: "Urgent cargo?",
         titleBold: "Fly it in from 3 days",
@@ -151,7 +154,9 @@ export const planningInfrastructure: PlanningInfrastructureContent = {
         tile: { label: "Air", title: "Freight", meta: "From US$13.50/kg", icon: "plane" },
       },
       {
-        image: "/images/allTransportation.jpg",
+        // Transparent laptop mockup of KRA's iCMS, shown beside the text
+        image: "/images/CustomsClearance.png",
+        imageFit: "showcase",
         eyebrow: "Customs Clearance at Mombasa & JKIA",
         titleLight: "Paperwork & duties?",
         titleBold: "all handled for you",
@@ -358,6 +363,12 @@ export interface HomeContent {
     leadHighlight: string;
     body: string;
     image: string;
+    imageAlt: string;
+    // When set, the image is shown whole at this shape instead of being
+    // cropped to 4:3 — for portrait photos and infographics
+    imageSize?: { width: number; height: number };
+    // Link the image to its full-size version, with a caption — for infographics
+    imageZoom?: boolean;
     primaryCta: CtaLink;
     secondaryCta: CtaLink;
   };
@@ -781,10 +792,13 @@ export const home: HomeContent = {
   about: {
     eyebrow: "Who We Are",
     heading: "China to Kenya, Handled End to End",
-    lead: "From supplier pickup in Guangzhou and Yiwu to delivery in Nairobi,",
+    lead: "From your Supplier Factory to our sea and air cargo warehouses in Guangzhou and Yiwu China, and from our China warehouses to Nairobi Shinglong Logistics Warehouses,",
     leadHighlight: "we take care of every step.",
     body: "Shinglong Logistics consolidates, ships and clears cargo for traders and businesses across Kenya. We handle the paperwork, duties and coordination so you can focus on sourcing and selling.",
-    image: "/images/allTransportation.jpg",
+    image: "/images/china-to-kenya-shopping.jpg",
+    imageAlt:
+      "Goods bought online in China, packed in boxes beside a shipping container, with an air cargo plane overhead and customs documents ready for shipping to Kenya",
+    imageSize: { width: 736, height: 1104 },
     primaryCta: { label: "Request a Quote", href: "/#quote" },
     secondaryCta: { label: "Explore our services", href: "/services" },
   },
